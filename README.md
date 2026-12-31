@@ -14,14 +14,14 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 Open the Terminal app (or the terminal inside Claude Code) and paste:
 
 ```bash
-git clone https://github.com/imperfec-t/edity-studio-free ~/.claude/skills/edity
+git clone https://github.com/imperfec-t/edity-studio ~/.claude/skills/edity
 ```
 
 On Windows (PowerShell), use `$HOME\.claude\skills\edity` instead of `~/.claude/skills/edity`.
 
 Then restart Claude Code. That's it.
 
-> Not sure how? Open Claude Code and paste: **"Install the skill from github.com/imperfec-t/edity-studio-free into ~/.claude/skills/edity"**. Claude will do it for you.
+> Not sure how? Open Claude Code and paste: **"Install the skill from github.com/imperfec-t/edity-studio into ~/.claude/skills/edity"**. Claude will do it for you.
 
 ## Use it
 

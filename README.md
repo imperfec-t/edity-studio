@@ -9,6 +9,12 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 ![Effects 1 to 27](assets/preview-1.jpg)
 ![Effects 28 to 45 and the 3 caption styles](assets/preview-2.jpg)
 
+### Orbit inside a real reel
+
+The `orbit` effect dropped into a finished reel: the back half of the ring passes behind the speaker's head, the front half in front, and the cards are pictures from the same reel.
+
+![Orbit inside a real reel](assets/orbit-on-a-real-reel.jpg)
+
 ## Install (one line)
 
 Open the Terminal app (or the terminal inside Claude Code) and paste:

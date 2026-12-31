@@ -1,0 +1,177 @@
+{
+ "note": "A 15 s starter: put your clip next to this file, change the times to your own words, then run build.py.",
+ "video": "my-video.mp4",
+ "greenscreen": false,
+ "face": {
+  "x": 540,
+  "y": 900,
+  "top": 660,
+  "chin": 1060
+ },
+ "labels": false,
+ "pictures": [],
+ "layouts": [
+  [
+   6.0,
+   10.0,
+   "LOW"
+  ]
+ ],
+ "effects": [
+  {
+   "fx": "decode",
+   "t": 0.2,
+   "d": 1.6,
+   "opts": {
+    "small": "this",
+    "word": "REEL",
+    "y": 380,
+    "fs": 230
+   }
+  },
+  {
+   "fx": "destroy",
+   "t": 2.0,
+   "d": 2.4,
+   "opts": {
+    "items": [
+     {
+      "text": "CapCut",
+      "icon": "C",
+      "x": 70,
+      "y": 330,
+      "w": 440,
+      "at": 2.1,
+      "breakAt": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 4.5,
+   "d": 1.4,
+   "opts": {
+    "style": "bold",
+    "words": [
+     {
+      "w": "fully",
+      "at": 4.6
+     },
+     {
+      "w": "edited",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "fx": "steps",
+   "t": 6.0,
+   "d": 4.0,
+   "opts": {
+    "items": [
+     {
+      "name": "Record",
+      "sub": "phone",
+      "at": 6.3
+     },
+     {
+      "name": "Plan",
+      "sub": "AI",
+      "at": 7.3
+     },
+     {
+      "name": "Render",
+      "sub": "free",
+      "at": 8.3
+     }
+    ]
+   }
+  },
+  {
+   "fx": "stamp",
+   "t": 10.2,
+   "d": 1.3,
+   "opts": {
+    "word": "FREE",
+    "at": 10.3,
+    "y": 1240
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 11.8,
+   "d": 1.6,
+   "opts": {
+    "style": "script",
+    "lead": "comment",
+    "key": "guide",
+    "keyAt": 12.3
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 13.6,
+   "d": 1.4,
+   "opts": {
+    "style": "duo",
+    "lead": "follow for",
+    "key": "more",
+    "keyAt": 13.9
+   }
+  }
+ ],
+ "sounds": [
+  [
+   0.2,
+   "digital-decrypt",
+   0.25
+  ],
+  [
+   2.1,
+   "pop-medium-in",
+   0.28
+  ],
+  [
+   3.4,
+   "appear-burst",
+   0.3
+  ],
+  [
+   4.6,
+   "swish-soft",
+   0.22
+  ],
+  [
+   6.3,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   7.3,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   8.3,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   10.3,
+   "impact-medium-soft",
+   0.3
+  ],
+  [
+   12.3,
+   "swish-soft",
+   0.22
+  ],
+  [
+   13.9,
+   "pop-small-in",
+   0.22
+  ]
+ ]
+}

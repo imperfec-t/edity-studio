@@ -1,0 +1,846 @@
+{
+ "video": "../my-video/greenscreen.mp4",
+ "greenscreen": true,
+ "face": {
+  "x": 561,
+  "y": 900,
+  "top": 658,
+  "chin": 1062
+ },
+ "labels": true,
+ "pictures": [
+  "../my-video/pictures/01.jpg",
+  "../my-video/pictures/02.jpg",
+  "../my-video/pictures/03.jpg",
+  "../my-video/pictures/04.jpg",
+  "../my-video/pictures/05.jpg",
+  "../my-video/pictures/06.jpg",
+  "../my-video/pictures/07.jpg",
+  "../my-video/pictures/08.jpg",
+  "../my-video/pictures/09.jpg",
+  "../my-video/pictures/10.jpg",
+  "../my-video/pictures/11.jpg",
+  "../my-video/pictures/12.jpg",
+  "../my-video/pictures/13.jpg",
+  "../my-video/pictures/14.jpg"
+ ],
+ "note": "Demo 1: all 27 editorial effects, timed to a 59 s talking-head clip. Change the times and words to fit your own video.",
+ "layouts": [
+  [
+   14.6,
+   22.8,
+   "LOW"
+  ],
+  [
+   24.52,
+   26.75,
+   "LOW"
+  ],
+  [
+   42.3,
+   44.65,
+   "LOW"
+  ]
+ ],
+ "effects": [
+  {
+   "fx": "orbit",
+   "t": 0.1,
+   "d": 1.6,
+   "label": "Orbit",
+   "number": 1,
+   "opts": {
+    "cy": 620
+   }
+  },
+  {
+   "fx": "headlines",
+   "t": 1.7,
+   "d": 2.5,
+   "label": "Headline Wall",
+   "number": 2,
+   "opts": {
+    "cards": [
+     {
+      "k": "without",
+      "h": "CapCut",
+      "fs": 124,
+      "x": 70,
+      "y": 190,
+      "w": 520,
+      "r": -3,
+      "from": "l",
+      "at": 1.76
+     },
+     {
+      "k": "no",
+      "h": "Premiere Pro",
+      "fs": 92,
+      "x": 450,
+      "y": 420,
+      "w": 590,
+      "r": 2.5,
+      "from": "r",
+      "at": 2.34
+     },
+     {
+      "k": "simply",
+      "h": "edited",
+      "fs": 96,
+      "x": 30,
+      "y": 740,
+      "w": 390,
+      "r": -2,
+      "from": "b",
+      "at": 3.42
+     },
+     {
+      "k": "issue 01",
+      "h": "AI edit",
+      "fs": 70,
+      "x": 730,
+      "y": 800,
+      "w": 320,
+      "r": 3,
+      "from": "r",
+      "at": 2.9
+     }
+    ]
+   }
+  },
+  {
+   "fx": "zoom",
+   "t": 4.26,
+   "d": 1.45,
+   "label": "Digital Zoom",
+   "number": 3,
+   "opts": {
+    "clock": 4.26
+   }
+  },
+  {
+   "fx": "glasstype",
+   "t": 5.76,
+   "d": 1.45,
+   "label": "Glass Type",
+   "number": 4,
+   "opts": {
+    "words": [
+     {
+      "text": "GOOGLE",
+      "y": 470,
+      "fs": 210,
+      "at": 5.76,
+      "behind": true
+     },
+     {
+      "text": "TOOL",
+      "y": 1250,
+      "fs": 260,
+      "at": 6.66
+     }
+    ]
+   }
+  },
+  {
+   "fx": "zoomthrough",
+   "t": 7.25,
+   "d": 0.6,
+   "label": "Zoom-Through Cut",
+   "number": 5,
+   "opts": {}
+  },
+  {
+   "fx": "phone",
+   "t": 7.9,
+   "d": 2.6,
+   "label": "Phone Mockup",
+   "number": 6,
+   "opts": {
+    "tag": "ready to post",
+    "tagAt": 9.26
+   }
+  },
+  {
+   "fx": "pullback",
+   "t": 10.5,
+   "d": 1.0,
+   "label": "Pull-Back Reveal",
+   "number": 7,
+   "opts": {
+    "keep": true
+   }
+  },
+  {
+   "fx": "cover",
+   "t": 11.5,
+   "d": 3.2,
+   "label": "Cover Story",
+   "number": 8,
+   "opts": {
+    "from": 0.16,
+    "mast": "ANTIGRAVITY",
+    "mastFs": 104,
+    "mastAt": 12.26,
+    "issue": "vol. 01 · the AI edit issue",
+    "big": "free",
+    "script": "plan",
+    "bigAt": 13.86
+   }
+  },
+  {
+   "fx": "folder",
+   "t": 14.76,
+   "d": 1.5,
+   "label": "Folder Fan-Out",
+   "number": 9,
+   "opts": {
+    "small": "make a",
+    "big": "folder",
+    "tag": "REEL"
+   }
+  },
+  {
+   "fx": "files",
+   "t": 16.3,
+   "d": 4.5,
+   "label": "File Preview",
+   "number": 10,
+   "opts": {
+    "name": "reel",
+    "rows": [
+     "raw video",
+     "reference",
+     "output"
+    ],
+    "at": [
+     17.42,
+     18.44,
+     20.06
+    ],
+    "media": [
+     2,
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "fx": "envelope",
+   "t": 20.8,
+   "d": 2.0,
+   "label": "Envelope Tumble",
+   "number": 11,
+   "opts": {
+    "big": "drop it in"
+   }
+  },
+  {
+   "fx": "uiworld",
+   "t": 22.8,
+   "d": 1.7,
+   "label": "UI World",
+   "number": 12,
+   "opts": {
+    "layers": [
+     "Subject",
+     "Graphics",
+     "Background"
+    ],
+    "toggles": [
+     "Depth",
+     "Glow",
+     "Motion"
+    ],
+    "flips": [
+     23.1,
+     23.35,
+     23.6
+    ],
+    "press": 23.86,
+    "button": "Set up"
+   }
+  },
+  {
+   "fx": "factory",
+   "t": 24.5,
+   "d": 2.2,
+   "label": "Factory Line",
+   "number": 13,
+   "opts": {
+    "small": "4 free",
+    "big": "tools"
+   }
+  },
+  {
+   "fx": "checklist",
+   "t": 26.8,
+   "d": 6.4,
+   "label": "Checklist",
+   "number": 14,
+   "opts": {
+    "head": "install",
+    "items": [
+     {
+      "name": "HyperFrames",
+      "sub": "animation",
+      "at": 26.9
+     },
+     {
+      "name": "FFmpeg",
+      "sub": "cuts",
+      "at": 28.34
+     },
+     {
+      "name": "Whisper",
+      "sub": "captions",
+      "at": 29.96
+     },
+     {
+      "name": "Edge TTS",
+      "sub": "voiceover",
+      "at": 31.52
+     }
+    ]
+   }
+  },
+  {
+   "fx": "stickers3d",
+   "t": 33.26,
+   "d": 2.95,
+   "label": "Sculpted Stickers",
+   "number": 15,
+   "opts": {
+    "small": "every command",
+    "big": "approve",
+    "bigAt": 35.54,
+    "icons": [
+     {
+      "i": "term",
+      "x": 50,
+      "y": 600,
+      "r": -8,
+      "at": 33.46
+     },
+     {
+      "i": "ask",
+      "x": 830,
+      "y": 560,
+      "r": 8,
+      "at": 34.5
+     },
+     {
+      "i": "ok",
+      "x": 840,
+      "y": 930,
+      "r": -6,
+      "at": 35.54
+     }
+    ]
+   }
+  },
+  {
+   "fx": "doodle",
+   "t": 36.2,
+   "d": 1.1,
+   "label": "Doodle Boil",
+   "number": 16,
+   "opts": {
+    "word": "magic",
+    "wordAt": 36.8
+   }
+  },
+  {
+   "fx": "chart",
+   "t": 37.25,
+   "d": 1.4,
+   "label": "Chart Grow",
+   "number": 17,
+   "opts": {
+    "tag": "viral",
+    "tagAt": 37.35
+   }
+  },
+  {
+   "fx": "couchwall",
+   "t": 38.65,
+   "d": 1.85,
+   "label": "Couch Wall",
+   "number": 18,
+   "opts": {
+    "liftAt": 38.72
+   }
+  },
+  {
+   "fx": "vertigo",
+   "t": 40.5,
+   "d": 1.6,
+   "label": "Vertigo",
+   "number": 19,
+   "opts": {
+    "tag": "analyze",
+    "tagAt": 41.0
+   }
+  },
+  {
+   "fx": "polaroid",
+   "t": 42.5,
+   "d": 1.9,
+   "label": "Polaroid Print",
+   "number": 20,
+   "opts": {
+    "prints": [
+     {
+      "media": 4,
+      "word": "style",
+      "aside": [
+       -250,
+       70,
+       -9
+      ]
+     },
+     {
+      "media": 7,
+      "word": "sheet",
+      "aside": [
+       250,
+       70,
+       8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fx": "papercut",
+   "t": 44.4,
+   "d": 1.2,
+   "label": "Paper Cut",
+   "number": 21,
+   "opts": {
+    "tag": "remembers",
+    "tagAt": 44.86
+   }
+  },
+  {
+   "fx": "tiles",
+   "t": 45.6,
+   "d": 1.9,
+   "label": "Sticker Tiles",
+   "number": 22,
+   "opts": {
+    "tiles": [
+     {
+      "media": 11,
+      "x": 80,
+      "y": 470,
+      "w": 230,
+      "h": 310,
+      "r": -6,
+      "at": 45.62
+     },
+     {
+      "media": 5,
+      "x": 800,
+      "y": 860,
+      "w": 210,
+      "h": 280,
+      "r": 5,
+      "at": 46.0
+     },
+     {
+      "html": "<div style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px'><i style='width:12px;height:40px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:90px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:60px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:120px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:80px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:50px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:100px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i><i style='width:12px;height:36px;border-radius:6px;background:linear-gradient(#ffffff,#8f959e);box-shadow:0 0 10px rgba(255,255,255,.4)'></i></div>",
+      "x": 790,
+      "y": 430,
+      "w": 230,
+      "h": 200,
+      "r": 6,
+      "at": 46.32
+     },
+     {
+      "html": "<div class='gg' style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:62px'>topic</div>",
+      "x": 60,
+      "y": 900,
+      "w": 270,
+      "h": 150,
+      "r": 4,
+      "at": 47.18
+     }
+    ],
+    "accents": [
+     {
+      "d": "M 330 520 C 380 500, 420 540, 430 600",
+      "at": 45.8
+     },
+     {
+      "d": "M 760 520 C 720 540, 690 580, 690 640",
+      "at": 46.5
+     },
+     {
+      "d": "M 340 1000 q 20 -30 40 0 t 40 0 t 40 0",
+      "at": 47.3
+     }
+    ]
+   }
+  },
+  {
+   "fx": "greenscreen",
+   "t": 47.5,
+   "d": 1.5,
+   "label": "Green Screen",
+   "number": 23,
+   "opts": {
+    "swapAt": 48.0,
+    "tag": "preview",
+    "tagAt": 48.16
+   }
+  },
+  {
+   "fx": "clapper",
+   "t": 49.0,
+   "d": 1.3,
+   "label": "Clapper Reveal",
+   "number": 24,
+   "opts": {
+    "media": 9,
+    "word": "render",
+    "clapAt": 49.1
+   }
+  },
+  {
+   "fx": "framebreak",
+   "t": 51.9,
+   "d": 2.7,
+   "label": "Frame Break",
+   "number": 25,
+   "opts": {}
+  },
+  {
+   "fx": "commenttype",
+   "t": 55.3,
+   "d": 1.75,
+   "label": "Comment Type",
+   "number": 26,
+   "opts": {
+    "word": "editor",
+    "typeAt": 56.2
+   }
+  },
+  {
+   "fx": "commentend",
+   "t": 57.05,
+   "d": 2.35,
+   "label": "Comment End Card",
+   "number": 27,
+   "opts": {
+    "word": "EDITOR",
+    "wordAt": 57.2,
+    "what": "guide",
+    "dm": "in your DM",
+    "dmAt": 58.46
+   }
+  }
+ ],
+ "sounds": [
+  [
+   0.1,
+   "whoosh-slow-soft",
+   0.3
+  ],
+  [
+   1.76,
+   "foley-paper-slide",
+   0.35
+  ],
+  [
+   2.34,
+   "foley-paper-slide",
+   0.3
+  ],
+  [
+   3.42,
+   "foley-paper-slide",
+   0.3
+  ],
+  [
+   4.3,
+   "digital-blip-subtle",
+   0.2
+  ],
+  [
+   4.44,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   4.84,
+   "click-snap-soft",
+   0.28
+  ],
+  [
+   5.24,
+   "click-snap-soft",
+   0.28
+  ],
+  [
+   5.76,
+   "foley-glass-slide",
+   0.3
+  ],
+  [
+   6.66,
+   "foley-glass-touch",
+   0.3
+  ],
+  [
+   7.1,
+   "reverse-whoosh-short-soft",
+   0.35
+  ],
+  [
+   7.57,
+   "whoosh-fast-soft",
+   0.28
+  ],
+  [
+   7.9,
+   "whoosh-medium-soft",
+   0.3
+  ],
+  [
+   8.95,
+   "pop-small-bubble",
+   0.2
+  ],
+  [
+   9.3,
+   "pop-small-bubble",
+   0.18
+  ],
+  [
+   10.5,
+   "move-zoom-out",
+   0.3
+  ],
+  [
+   12.15,
+   "foley-paper-touch",
+   0.35
+  ],
+  [
+   14.15,
+   "whoosh-medium-soft",
+   0.25
+  ],
+  [
+   14.6,
+   "swish-soft",
+   0.25
+  ],
+  [
+   15.56,
+   "click-mouse-soft",
+   0.35
+  ],
+  [
+   15.66,
+   "foley-card-slide",
+   0.3
+  ],
+  [
+   17.42,
+   "click-tap-soft",
+   0.3
+  ],
+  [
+   18.44,
+   "click-tap-soft",
+   0.3
+  ],
+  [
+   20.06,
+   "click-tap-soft",
+   0.3
+  ],
+  [
+   20.8,
+   "foley-paper-slide",
+   0.3
+  ],
+  [
+   21.4,
+   "foley-paper-touch",
+   0.3
+  ],
+  [
+   23.1,
+   "click-toggle-on-soft",
+   0.28
+  ],
+  [
+   23.35,
+   "click-toggle-on-soft",
+   0.28
+  ],
+  [
+   23.6,
+   "click-toggle-on-soft",
+   0.28
+  ],
+  [
+   23.86,
+   "click-button-soft",
+   0.35
+  ],
+  [
+   24.5,
+   "mechanical-slider-light",
+   0.25
+  ],
+  [
+   26.8,
+   "swish-soft",
+   0.25
+  ],
+  [
+   26.9,
+   "writing-pen-tick",
+   0.35
+  ],
+  [
+   28.34,
+   "writing-pen-tick",
+   0.35
+  ],
+  [
+   29.96,
+   "writing-pen-tick",
+   0.35
+  ],
+  [
+   31.52,
+   "writing-pen-tick",
+   0.35
+  ],
+  [
+   33.46,
+   "pop-medium-in",
+   0.3
+  ],
+  [
+   34.5,
+   "pop-medium-in",
+   0.28
+  ],
+  [
+   35.54,
+   "pop-medium-in",
+   0.3
+  ],
+  [
+   36.24,
+   "writing-marker-draw",
+   0.3
+  ],
+  [
+   37.3,
+   "data-bar-grow",
+   0.3
+  ],
+  [
+   38.45,
+   "swish-soft",
+   0.25
+  ],
+  [
+   38.7,
+   "foley-card-slide",
+   0.3
+  ],
+  [
+   40.5,
+   "whoosh-slow-soft",
+   0.25
+  ],
+  [
+   43.05,
+   "mechanical-shutter-light",
+   0.35
+  ],
+  [
+   44.05,
+   "mechanical-shutter-light",
+   0.3
+  ],
+  [
+   44.4,
+   "foley-paper-slide",
+   0.4
+  ],
+  [
+   45.62,
+   "pop-small-in",
+   0.25
+  ],
+  [
+   46.0,
+   "pop-small-in",
+   0.22
+  ],
+  [
+   46.32,
+   "pop-small-in",
+   0.25
+  ],
+  [
+   47.18,
+   "pop-small-in",
+   0.22
+  ],
+  [
+   47.5,
+   "swipe-medium-soft",
+   0.3
+  ],
+  [
+   48.0,
+   "swipe-medium-soft",
+   0.28
+  ],
+  [
+   49.26,
+   "click-clap-soft",
+   0.4
+  ],
+  [
+   52.25,
+   "whoosh-medium-soft",
+   0.3
+  ],
+  [
+   55.3,
+   "swish-soft",
+   0.25
+  ],
+  [
+   56.2,
+   "keyboard-typing-quick-short",
+   0.25
+  ],
+  [
+   56.77,
+   "click-button-soft",
+   0.3
+  ],
+  [
+   57.2,
+   "pop-large-in",
+   0.3
+  ],
+  [
+   58.46,
+   "swish-soft",
+   0.25
+  ]
+ ]
+}

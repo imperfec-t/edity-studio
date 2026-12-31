@@ -1,0 +1,699 @@
+{
+ "video": "../my-video/greenscreen.mp4",
+ "greenscreen": true,
+ "face": {
+  "x": 561,
+  "y": 900,
+  "top": 658,
+  "chin": 1062
+ },
+ "labels": true,
+ "pictures": [
+  "../my-video/pictures/01.jpg",
+  "../my-video/pictures/02.jpg",
+  "../my-video/pictures/03.jpg",
+  "../my-video/pictures/04.jpg",
+  "../my-video/pictures/05.jpg",
+  "../my-video/pictures/06.jpg",
+  "../my-video/pictures/07.jpg",
+  "../my-video/pictures/08.jpg",
+  "../my-video/pictures/09.jpg",
+  "../my-video/pictures/10.jpg",
+  "../my-video/pictures/11.jpg",
+  "../my-video/pictures/12.jpg",
+  "../my-video/pictures/13.jpg",
+  "../my-video/pictures/14.jpg"
+ ],
+ "note": "Demo 2: the 18 UI/type effects and the 3 caption styles.",
+ "layouts": [
+  [
+   5.7,
+   7.85,
+   "LOW"
+  ],
+  [
+   10.4,
+   11.55,
+   "LOW"
+  ],
+  [
+   14.95,
+   24.55,
+   "LOW"
+  ],
+  [
+   26.6,
+   36.2,
+   "LOW"
+  ],
+  [
+   37.05,
+   55.85,
+   "LOW"
+  ]
+ ],
+ "effects": [
+  {
+   "fx": "decode",
+   "t": 0.2,
+   "d": 1.45,
+   "label": "Decode",
+   "number": 28,
+   "opts": {
+    "small": "this",
+    "word": "REEL",
+    "y": 380,
+    "fs": 230
+   }
+  },
+  {
+   "fx": "destroy",
+   "t": 1.6,
+   "d": 2.55,
+   "label": "Destroy",
+   "number": 29,
+   "opts": {
+    "items": [
+     {
+      "text": "CapCut",
+      "icon": "C",
+      "x": 70,
+      "y": 330,
+      "w": 440,
+      "at": 1.76,
+      "breakAt": 3.0
+     },
+     {
+      "text": "Premiere Pro",
+      "icon": "Pr",
+      "x": 470,
+      "y": 520,
+      "w": 560,
+      "at": 2.34,
+      "breakAt": 3.42
+     }
+    ]
+   }
+  },
+  {
+   "fx": "bignumber",
+   "t": 4.3,
+   "d": 1.4,
+   "label": "Big Number",
+   "number": 30,
+   "opts": {
+    "kick": "rupees spent",
+    "prefix": "₹",
+    "from": 4999,
+    "to": 0,
+    "landAt": 5.0
+   }
+  },
+  {
+   "fx": "search",
+   "t": 5.76,
+   "d": 2.05,
+   "label": "Search",
+   "number": 31,
+   "opts": {
+    "q": "google tool",
+    "typeAt": 5.85,
+    "results": [
+     "Antigravity",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 7.85,
+   "d": 1.05,
+   "label": "Caption · Bold",
+   "number": "C1",
+   "opts": {
+    "style": "bold",
+    "words": [
+     {
+      "w": "completely",
+      "at": 7.9
+     },
+     {
+      "w": "edited",
+      "at": 8.4
+     }
+    ]
+   }
+  },
+  {
+   "fx": "pill",
+   "t": 8.95,
+   "d": 1.45,
+   "label": "Pill",
+   "number": 32,
+   "opts": {
+    "text": "ready to post",
+    "at": 9.26,
+    "clickAt": 9.75,
+    "y": 1300
+   }
+  },
+  {
+   "fx": "progress",
+   "t": 10.45,
+   "d": 1.05,
+   "label": "Progress",
+   "number": 33,
+   "opts": {
+    "label": "Converting"
+   }
+  },
+  {
+   "fx": "byline",
+   "t": 11.55,
+   "d": 2.2,
+   "label": "Byline",
+   "number": 34,
+   "opts": {
+    "name": "Antigravity",
+    "sub": "free plan · by Google",
+    "at": 12.26,
+    "subAt": 13.0
+   }
+  },
+  {
+   "fx": "stamp",
+   "t": 13.8,
+   "d": 1.1,
+   "label": "Stamp",
+   "number": 35,
+   "opts": {
+    "word": "FREE",
+    "at": 13.86,
+    "y": 1240
+   }
+  },
+  {
+   "fx": "pile",
+   "t": 15.0,
+   "d": 5.8,
+   "label": "Pile",
+   "number": 36,
+   "opts": {
+    "kick": "3 folders",
+    "kickAt": 16.3,
+    "items": [
+     {
+      "name": "raw",
+      "at": 17.42
+     },
+     {
+      "name": "reference",
+      "at": 18.44
+     },
+     {
+      "name": "output",
+      "at": 20.06
+     }
+    ]
+   }
+  },
+  {
+   "fx": "prompt",
+   "t": 20.95,
+   "d": 3.55,
+   "label": "Prompt",
+   "number": 37,
+   "opts": {
+    "text": "set up my video engine",
+    "typeAt": 21.35
+   }
+  },
+  {
+   "fx": "countup",
+   "t": 24.6,
+   "d": 2.05,
+   "label": "Count-Up",
+   "number": 38,
+   "opts": {
+    "from": 0,
+    "to": 4,
+    "countAt": 25.0,
+    "countD": 0.6,
+    "label": "free tools",
+    "labelAt": 25.54
+   }
+  },
+  {
+   "fx": "steps",
+   "t": 26.7,
+   "d": 6.45,
+   "label": "Steps",
+   "number": 39,
+   "opts": {
+    "items": [
+     {
+      "name": "HyperFrames",
+      "sub": "animation",
+      "at": 26.78
+     },
+     {
+      "name": "FFmpeg",
+      "sub": "cuts",
+      "at": 28.34
+     },
+     {
+      "name": "Whisper",
+      "sub": "captions",
+      "at": 29.96
+     },
+     {
+      "name": "Edge TTS",
+      "sub": "voice",
+      "at": 31.52
+     }
+    ]
+   }
+  },
+  {
+   "fx": "allow",
+   "t": 33.25,
+   "d": 2.95,
+   "label": "Allow",
+   "number": 40,
+   "opts": {
+    "app": "Antigravity",
+    "rows": [
+     "Run command",
+     "Install tools"
+    ],
+    "flips": [
+     33.9,
+     34.5
+    ],
+    "approveAt": 35.54
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 36.22,
+   "d": 0.85,
+   "label": "Caption · Duo",
+   "number": "C2",
+   "opts": {
+    "style": "duo",
+    "lead": "the real",
+    "key": "magic",
+    "keyAt": 36.6
+   }
+  },
+  {
+   "fx": "prints",
+   "t": 37.1,
+   "d": 2.85,
+   "label": "Prints",
+   "number": 41,
+   "opts": {
+    "kick": "viral reels",
+    "kickAt": 37.15,
+    "at": [
+     37.92,
+     38.86,
+     39.58
+    ],
+    "media": [
+     1,
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "fx": "terminal",
+   "t": 40.05,
+   "d": 5.45,
+   "label": "Terminal",
+   "number": 42,
+   "opts": {
+    "lines": [
+     {
+      "cmd": true,
+      "text": "analyze reels/",
+      "at": 40.4
+     },
+     {
+      "text": "3 viral reels read",
+      "at": 41.6
+     },
+     {
+      "text": "style sheet saved",
+      "at": 43.56
+     },
+     {
+      "text": "remembered for next time",
+      "at": 44.86
+     }
+    ]
+   }
+  },
+  {
+   "fx": "headline",
+   "t": 45.6,
+   "d": 4.35,
+   "label": "Headline",
+   "number": 43,
+   "opts": {
+    "q": "my audio + topic",
+    "typeAt": 46.0,
+    "small": "preview, then",
+    "smallAt": 48.16,
+    "big": "render",
+    "bigAt": 49.06
+   }
+  },
+  {
+   "fx": "versus",
+   "t": 50.0,
+   "d": 1.95,
+   "label": "Versus",
+   "number": 44,
+   "opts": {
+    "left": "CapCut",
+    "leftSub": "timeline · paid",
+    "leftAt": 50.05,
+    "right": "Free",
+    "rightSub": "no timeline",
+    "rightAt": 50.62,
+    "winAt": 51.3
+   }
+  },
+  {
+   "fx": "follow",
+   "t": 52.0,
+   "d": 3.8,
+   "label": "Follow",
+   "number": 45,
+   "opts": {
+    "media": 6,
+    "name": "Your friend",
+    "sub": "still edits in CapCut",
+    "from": "Send",
+    "to": "Sent",
+    "flipAt": 54.8
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 55.85,
+   "d": 1.4,
+   "label": "Caption · Script",
+   "number": "C3",
+   "opts": {
+    "style": "script",
+    "lead": "comment",
+    "key": "editor",
+    "keyAt": 56.6
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 57.3,
+   "d": 1.1,
+   "label": "Caption · Bold",
+   "number": "C1",
+   "opts": {
+    "style": "bold",
+    "words": [
+     {
+      "w": "complete",
+      "at": 57.4
+     },
+     {
+      "w": "guide",
+      "at": 57.88
+     }
+    ]
+   }
+  },
+  {
+   "fx": "caption",
+   "t": 58.4,
+   "d": 1.0,
+   "label": "Caption · Duo",
+   "number": "C2",
+   "opts": {
+    "style": "duo",
+    "lead": "in your",
+    "key": "DM",
+    "keyAt": 58.46
+   }
+  }
+ ],
+ "sounds": [
+  [
+   0.2,
+   "digital-decrypt",
+   0.25
+  ],
+  [
+   1.76,
+   "pop-medium-in",
+   0.28
+  ],
+  [
+   2.34,
+   "pop-medium-in",
+   0.26
+  ],
+  [
+   3.0,
+   "appear-burst",
+   0.3
+  ],
+  [
+   3.42,
+   "appear-burst",
+   0.3
+  ],
+  [
+   4.3,
+   "data-tick",
+   0.2
+  ],
+  [
+   5.0,
+   "impact-light-soft",
+   0.3
+  ],
+  [
+   5.85,
+   "keyboard-typing-quick-short",
+   0.22
+  ],
+  [
+   6.6,
+   "click-button-soft",
+   0.3
+  ],
+  [
+   7.9,
+   "swish-soft",
+   0.22
+  ],
+  [
+   8.4,
+   "pop-small-in",
+   0.22
+  ],
+  [
+   9.26,
+   "pop-medium-in",
+   0.26
+  ],
+  [
+   9.75,
+   "click-mouse-soft",
+   0.35
+  ],
+  [
+   10.6,
+   "data-progress-short",
+   0.2
+  ],
+  [
+   12.26,
+   "swipe-medium-soft",
+   0.26
+  ],
+  [
+   13.86,
+   "impact-medium-soft",
+   0.3
+  ],
+  [
+   16.3,
+   "swish-soft",
+   0.22
+  ],
+  [
+   17.42,
+   "foley-card-touch",
+   0.3
+  ],
+  [
+   18.44,
+   "foley-card-touch",
+   0.3
+  ],
+  [
+   20.06,
+   "foley-card-touch",
+   0.3
+  ],
+  [
+   21.35,
+   "keyboard-typing-quick-long",
+   0.2
+  ],
+  [
+   22.8,
+   "click-button-soft",
+   0.3
+  ],
+  [
+   25.0,
+   "data-tick",
+   0.25
+  ],
+  [
+   25.54,
+   "pop-small-in",
+   0.2
+  ],
+  [
+   26.78,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   28.34,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   29.96,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   31.52,
+   "click-snap-soft",
+   0.3
+  ],
+  [
+   33.9,
+   "click-toggle-on-soft",
+   0.28
+  ],
+  [
+   34.5,
+   "click-toggle-on-soft",
+   0.28
+  ],
+  [
+   35.54,
+   "click-button-soft",
+   0.35
+  ],
+  [
+   36.6,
+   "swish-soft",
+   0.22
+  ],
+  [
+   37.92,
+   "foley-paper-touch",
+   0.32
+  ],
+  [
+   38.86,
+   "foley-paper-touch",
+   0.32
+  ],
+  [
+   39.58,
+   "foley-paper-touch",
+   0.32
+  ],
+  [
+   40.4,
+   "keyboard-typing-quick-short",
+   0.22
+  ],
+  [
+   41.6,
+   "data-tick",
+   0.2
+  ],
+  [
+   43.56,
+   "data-tick",
+   0.2
+  ],
+  [
+   44.86,
+   "data-tick",
+   0.2
+  ],
+  [
+   46.0,
+   "keyboard-typing-quick-short",
+   0.22
+  ],
+  [
+   49.06,
+   "pop-large-in",
+   0.26
+  ],
+  [
+   50.05,
+   "swipe-medium-soft",
+   0.26
+  ],
+  [
+   50.62,
+   "swipe-medium-soft",
+   0.26
+  ],
+  [
+   51.3,
+   "whoosh-medium-soft",
+   0.25
+  ],
+  [
+   52.0,
+   "swish-soft",
+   0.22
+  ],
+  [
+   54.8,
+   "click-mouse-soft",
+   0.35
+  ],
+  [
+   56.6,
+   "swish-soft",
+   0.22
+  ],
+  [
+   57.4,
+   "pop-small-in",
+   0.22
+  ],
+  [
+   58.46,
+   "pop-small-in",
+   0.22
+  ]
+ ]
+}

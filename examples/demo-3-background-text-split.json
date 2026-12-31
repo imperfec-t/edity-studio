@@ -1,0 +1,62 @@
+{
+ "video": "../my-video/video.mp4",
+ "cutout": "../my-video/cutout.webm",
+ "face": {
+  "x": 576,
+  "y": 592,
+  "top": 300,
+  "chin": 838
+ },
+ "labels": true,
+ "pictures": [
+  "../my-video/pictures/01.jpg",
+  "../my-video/pictures/02.jpg",
+  "../my-video/pictures/03.jpg",
+  "../my-video/pictures/04.jpg",
+  "../my-video/pictures/05.jpg",
+  "../my-video/pictures/06.jpg"
+ ],
+ "note": "Demo 3: the background, text-behind and split-screen effects on a 10 s clip. 'cutout' is a transparent .webm of the same video; without one, use 'greenscreen': true on a green-screen recording. Marquee on a light room: add \"ink\": \"dark\".",
+ "layouts": [],
+ "sounds": [],
+ "effects": [
+  {
+   "fx": "blinds",
+   "t": 0.3,
+   "d": 2.9,
+   "label": "Glass Blinds",
+   "number": 46,
+   "opts": {}
+  },
+  {
+   "fx": "marquee",
+   "t": 3.4,
+   "d": 3.0,
+   "label": "Marquee Wall",
+   "number": 47,
+   "opts": {
+    "rows": [
+     "create",
+     "edit",
+     "post",
+     "repeat"
+    ],
+    "y": 250,
+    "gap": 300
+   }
+  },
+  {
+   "fx": "divider",
+   "t": 6.6,
+   "d": 3.2,
+   "label": "Glass Divider",
+   "number": 48,
+   "opts": {
+    "pic": 3,
+    "kicker": "the",
+    "text": "Result",
+    "y": 520
+   }
+  }
+ ]
+}

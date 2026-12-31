@@ -1,4 +1,4 @@
-// Edity Studio Free: Frosted look. 45 effects + 3 caption styles.
+// Edity Studio Free: Frosted look. 48 effects + 3 caption styles.
 // Required Notice: Copyright (c) 2027 Edity Studio. Licensed under PolyForm Noncommercial 1.0.0 (see LICENSE). Free for personal use only.
 // Each FX.name(t, d, opts) builds its own layer and adds its motion to one paused GSAP timeline.
 // Layers: #stage > #iris > #cam [#bg, #behind, #subjclip > #subjw, #front] > #over > #labels
@@ -102,32 +102,46 @@ function tag(p, s, x, y, at, out, cls = "pill glass") {
 }
 const FX = {};
 
-// 1 Orbit: big portrait cards circle the head on a tilted dotted ring, passing behind and in front of it
+// 1 Orbit: portrait cards ride a wide tilted dotted ring round the head; each card turns along the ring and leans back with it,
+// the rear ones pass behind you and dim, the front ones swing past in front (same motion as the full studio's orbit)
 FX.orbit = (t, d, o = {}) => {
-  const gb = el("#behind", "fx"), gf = el("#front", "fx"); win(gb, t, d, .01, .3); win(gf, t, d, .01, .3);
-  const cx = FACE.x, cy = o.cy || 650, rx = 390, ry = 66, n = 12;
-  const sb = svg(gb), sf = svg(gf);
-  sv(sb, "path", {d: `M ${cx - rx} ${cy} A ${rx} ${ry} 0 0 1 ${cx + rx} ${cy}`, class: "rail"});
-  sv(sf, "path", {d: `M ${cx - rx} ${cy} A ${rx} ${ry} 0 0 0 ${cx + rx} ${cy}`, class: "rail"});
-  [sb, sf].forEach(s => { gsap.set(s, {transformOrigin: `${cx}px ${cy}px`}); ft(s, {scaleX: .1, autoAlpha: 0}, {scaleX: 1, autoAlpha: 1}, t, .7); });
-  const back = [], front = [];
-  for (let i = 0; i < n; i++) { back.push(el(gb, "ocard", img(i + (o.from || 0)))); front.push(el(gf, "ocard", img(i + (o.from || 0)))); }
-  const st = {a: .2}, ins = back.map(() => ({v: 0}));
-  const place = () => { for (let i = 0; i < n; i++) {
-    const an = st.a + i / n * Math.PI * 2, z = Math.cos(an), k = Math.max(0, ins[i].v);
-    const x = cx + rx * Math.sin(an), y = cy + ry * z, sc = (.74 + .26 * (z + 1) / 2) * (.5 + .5 * Math.min(k, 1.15));
-    const tr = `translate(${x - 90}px,${y - 274 - (1 - Math.min(k, 1)) * 90}px) scale(${sc})`;
-    const op = Math.min(1, k) * (.55 + .45 * (z + 1) / 2);
-    back[i].style.transform = front[i].style.transform = tr;
-    back[i].style.opacity = z < 0 ? op : 0; front[i].style.opacity = z >= 0 ? op : 0;
-    back[i].style.zIndex = front[i].style.zIndex = Math.round(200 + z * 100);
-  } };
-  const order = [...Array(n).keys()].sort((a, b) => Math.cos(st.a + a / n * 6.283) - Math.cos(st.a + b / n * 6.283));
-  order.forEach((i, r) => ft(ins[i], {v: 0}, {v: 1, onUpdate: place}, t + .08 + r * .04, .55, "back.out(1.7)"));
-  ft(st, {a: .2}, {a: -1.5, onUpdate: place}, t, d, "power1.inOut");
-  order.slice().reverse().forEach((i, r) => to(ins[i], {v: 0, onUpdate: place}, t + d - .45 + r * .012, .3, "power2.in"));
+  const gb = el("#behind", "fx"), gf = el("#front", "fx"); win(gb, t, d, .01, .28); win(gf, t, d, .01, .28);
+  const n = Math.max(3, Math.min(12, o.n || 8)), P = .115, TILT = -5 * Math.PI / 180;
+  const cw = Math.min(204, 215 - 3 * (n - 3)) + 6, ch = Math.round((cw - 6) * 1.32);
+  // card size follows the head size; the ring sits so the front cards only cross the hair, never the eyes (front edge at the hairline)
+  const face = FACE.chin - FACE.top, size = Math.min(.85, Math.max(.6, face / 480)), brow = FACE.top + face * .12;
+  const RY = 149 * size, floor = o.cy || Math.round(Math.max((149 + 20 + .72 * ch) * size, brow - RY / (1 - P) - 28 * size));
+  const cx = Math.round(Math.min(570, Math.max(510, FACE.x))), RX = Math.min(cx, 1080 - cx) - Math.round(22 + cw * size * .18);
+  const pitch = -Math.asin(Math.min(.65, Math.max(0, RY / RX))), st = {ph: 0, open: 0};
+  // dotted rail: the same projection as the cards, rear half behind you, front half in front
+  const pt = (an, k) => { const z = Math.cos(an), q = k / (1 - P * z), x = RX * Math.sin(an) * q; return [cx + x, floor + RY * z * q + Math.tan(TILT) * x]; };
+  const rail = (g, back) => { const s = svg(g); const pts = []; for (let i = 0; i <= 48; i++) { const an = (back ? Math.PI / 2 : -Math.PI / 2) + i / 48 * Math.PI; pts.push(pt(an, 1)); }
+    sv(s, "path", {d: "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L"), class: "rail"}); gsap.set(s, {transformOrigin: `${cx}px ${floor}px`}); return s; };
+  const rb = rail(gb, true), rf = rail(gf, false);
+  const mk = g => { const e = el(g, "ocard", img(0), {width: cw * size + "px", height: ch * size + "px"}); el(e, "ofade"); el(e, "orim"); return e; };
+  const back = [], front = [], dep = [];
+  for (let i = 0; i < n; i++) { back.push(mk(gb)); front.push(mk(gf)); [back[i], front[i]].forEach(e => e.firstChild.src = M[(((i + (o.from || 0)) % M.length) + M.length) % M.length] || ""); dep.push({v: 0}); }
+  const place = () => {
+    gsap.set([rb, rf], {scale: st.open});
+    for (let i = 0; i < n; i++) {
+      const an = st.ph + (i / n + 10 / 360) * Math.PI * 2, z = Math.cos(an), sd = Math.sin(an), k = dep[i].v;
+      const q = st.open * k / (1 - P * z), ox = RX * sd * q, oy = RY * z * q + Math.tan(TILT) * ox;
+      const tg = z - P, yaw = Math.atan2(sd, tg), sc = k * .83 / (1 - .17 * z), fr = (1 + z) / 2;
+      const tr = `translate(${cx}px,${floor}px) translate(-50%,-100%) translate(${ox}px,${oy - 8 * size * k}px) rotate(${TILT}rad) perspective(1050px) rotateX(${pitch}rad) rotateY(${yaw}rad) scale(${sc})`;
+      [back[i], front[i]].forEach(e => { e.style.transform = tr; e.firstChild.style.transform = `scaleX(${tg < 0 ? -1 : 1})`; e.children[1].style.opacity = .5 * (1 - fr); e.children[2].style.opacity = .31 + .69 * fr; });
+      const op = Math.min(1, k * 2.2);
+      back[i].style.opacity = z < 0 ? op : 0; front[i].style.opacity = z >= 0 ? op : 0;
+      back[i].style.zIndex = front[i].style.zIndex = Math.round(500 + z * 400);
+    }
+  };
+  const ent = Math.min(.27, d * .3), ramp = Math.min(.26, d * .18), cruise = d - 2 * ramp, rate = 74 * Math.PI / 180;
+  ft(st, {open: 0}, {open: 1, onUpdate: place}, t, ent, "power2.out");
+  dep.forEach((p, i) => { const z = Math.cos((i / n + 10 / 360) * Math.PI * 2); ft(p, {v: 0}, {v: 1, onUpdate: place}, t + (z > .06 ? .2 + .1 * i / n : .12 * i / n), Math.min(.28, d * .5), "power2.out"); });
+  ft0(st, {ph: 0}, {ph: rate * ramp / 2, onUpdate: place}, t, ramp, "power2.in");
+  ft0(st, {ph: rate * ramp / 2}, {ph: rate * ramp / 2 + rate * cruise, onUpdate: place}, t + ramp, cruise, "none");
+  ft0(st, {ph: rate * ramp / 2 + rate * cruise}, {ph: rate * ramp + rate * cruise, onUpdate: place}, t + d - ramp, ramp, "power2.out");
   place();
-  beat(t, d, 1.05);
+  beat(t, d, 1.04);
 };
 
 // 2 Headline Wall: editorial headline cards tile in from every side behind the speaker
@@ -958,6 +972,61 @@ FX.caption = (t, d, o) => {
   }
   outs(plate, t + d - .3, {y: -20, d: .3});
 };
+// 46 Glass Blinds (background): frosted glass slats swing shut behind the speaker, a light sheen runs across, then they swing open again
+FX.blinds = (t, d, o = {}) => {
+  const g = el("#behind", "fx"); win(g, t, d, .01, .3); gsap.set(g, {perspective: 1400});
+  const n = o.slats || 8, w = 1080 / n, cx = FACE.x, slats = [];
+  for (let i = 0; i < n; i++) {
+    const s = el(g, "slat", "", {left: (i * w) + "px", top: "0px", width: (w + 1) + "px", height: "1920px"});
+    el(s, "slatsheen"); slats.push(s);
+    const dist = Math.abs(i * w + w / 2 - cx) / 540;
+    ft(s, {rotationY: i * w + w / 2 < cx ? -88 : 88, autoAlpha: 0}, {rotationY: 0, autoAlpha: 1}, t + .04 + dist * .32, .7, "expo.out");
+  }
+  ft(slats.map(s => s.firstChild), {xPercent: -120}, {xPercent: 120, stagger: .05}, t + .55, Math.max(.6, d - 1.3), "sine.inOut");
+  slats.forEach((s, i) => to(s, {rotationY: i * w + w / 2 < cx ? 88 : -88, autoAlpha: 0}, t + d - .5 + Math.abs(i - n / 2) * .025, .4, "power3.in"));
+  beat(t, d, 1.04);
+};
+
+// 47 Marquee Wall (text behind the speaker): rows of huge words slide across behind you in opposite directions, solid and outline rows alternating
+FX.marquee = (t, d, o) => {
+  const g = el("#behind", "fx"); win(g, t, d, .2, .3);
+  el(g, "frost");
+  const rows = o.rows, top0 = o.y || 330, gap = o.gap || 250, dark = o.ink === "dark";
+  rows.forEach((s, r) => {
+    const line = (s + "  \u2022  ").repeat(4);
+    const e = el(g, "mq " + (r % 2 ? (dark ? "mqo dk" : "mqo") : (dark ? "gd" : "gg")), esc(line), {left: "0px", top: (top0 + r * gap) + "px", fontSize: (o.fs || 230) + "px"});
+    const dir = r % 2 ? 1 : -1, x0 = dir < 0 ? -80 : -1500, x1 = x0 + dir * (o.travel || 520);
+    ft(e, {x: x0 - dir * 500, autoAlpha: 0, filter: "blur(16px)"}, {x: x0, autoAlpha: 1, filter: "blur(0px)"}, t + r * .09, .8, "expo.out");
+    to(e, {x: x1}, t + .8 + r * .09, Math.max(.3, d - 1.2), "none");
+    to(e, {autoAlpha: 0, filter: "blur(14px)", y: -30}, t + d - .4 + r * .03, .35, "power2.in");
+  });
+  beat(t, d, 1.05);
+};
+
+// 48 Glass Divider (split screen): a glowing glass bar draws down the middle, you slide into the left half and a picture panel with a headline fills the right
+FX.divider = (t, d, o = {}) => {
+  LAYS.push([t, t + d]);
+  const side = o.side === "right" ? 1 : -1, px = side < 0 ? 540 : 0;
+  cam(t + .15, .7, {x: side * 270, y: 0, scale: 1, rotation: 0, clipPath: "inset(0px 270px 0px 270px round 0px)"});
+  cam(t + d - .6, .6, HOME);
+  const g = el("#over", "fx"); win(g, t, d, .01, .3);
+  const pan = el(g, "stagebg2", "", {left: px + "px", top: "0px", width: "540px", height: "1920px"});
+  ft(pan, {xPercent: side < 0 ? 100 : -100}, {xPercent: 0}, t + .15, .7, "expo.inOut");
+  to(pan, {xPercent: side < 0 ? 100 : -100}, t + d - .6, .6, "expo.inOut");
+  const card = el(g, "mcard", img(o.pic || 0), {left: (px + 60) + "px", top: (o.y || 560) + "px", width: "420px", height: "600px"});
+  ft(card, {y: 160, rotation: side * -8, scale: .8, autoAlpha: 0}, {y: 0, rotation: side * -3, scale: 1, autoAlpha: 1}, t + .55, .8, "expo.out");
+  to(card, {y: "-=24", rotation: side * -1}, t + 1.35, Math.max(.2, d - 2), "sine.inOut");
+  outs(card, t + d - .7, {y: 60, d: .3});
+  const head = el(g, "", "", {left: px + "px", top: ((o.y || 560) + 640) + "px", width: "540px", textAlign: "center"});
+  const k = o.kicker ? txt(head, "script gg", o.kicker, {fontSize: "78px", display: "block", lineHeight: "1"}) : null;
+  const h = txt(head, "gg tight", o.text || "", {fontSize: (o.fs || 96) + "px", display: "block"});
+  if (k) { textIn(k, t + .8, {st: .06, y: 20}); textOut(k, t + d - .75); }
+  textIn(h, t + .95, {chars: (o.text || "").length < 12, st: .035}); textOut(h, t + d - .75, {st: .015});
+  const bar = el(g, "gbar", "", {left: "531px", top: "0px", width: "18px", height: "1920px"});
+  ft(bar, {scaleY: 0, autoAlpha: 0}, {scaleY: 1, autoAlpha: 1}, t, .6, "expo.inOut");
+  to(bar, {scaleY: 0, autoAlpha: 0}, t + d - .45, .4, "power3.in");
+};
+
 window.FX = FX; window.label = label; window.layout = layout; window.tl = tl;
 
 // moving dark background: soft light wisps drift for the whole video (deterministic)

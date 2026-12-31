@@ -1,4 +1,4 @@
-# 45 Free Frosted-Glass Video Effects for Claude: Edity Studio Free
+# 48 Free Frosted-Glass Video Effects for Claude: Edity Studio Free
 
 Free motion effects and caption styles for Instagram Reels, TikTok and YouTube Shorts, made inside Claude Code. Drop your video into Claude, type `/edity` and the name of an effect. That's the whole edit.
 
@@ -7,13 +7,13 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 > **Want the full studio?** These are the free versions from **Edity Studio**, the AI video editor that plans and edits the whole reel for you, with more looks, effects and sound design. Coming soon.
 
 ![Effects 1 to 27](assets/preview-1.jpg)
-![Effects 28 to 45 and the 3 caption styles](assets/preview-2.jpg)
+![Effects 28 to 48 and the 3 caption styles](assets/preview-2.jpg)
 
-### Orbit inside a real reel
+### Orbit on two different videos
 
-The `orbit` effect dropped into a finished reel: the back half of the ring passes behind the speaker's head, the front half in front, and the cards are pictures from the same reel.
+Portrait cards ride a wide, tilted dotted ring round the head. Each card turns along the ring and leans back with it; the rear cards pass behind the speaker and dim, the front ones swing past in front, never over the eyes.
 
-![Orbit inside a real reel](assets/orbit-on-a-real-reel.jpg)
+![Orbit on two different videos](assets/orbit-on-a-real-reel.jpg)
 
 ## Install (one line)
 
@@ -48,11 +48,11 @@ Claude checks a few frames first, fixes anything that covers your face, then ren
 
 You can stack effects in one go: *"Add orbit for the first 2 seconds, glass type on 'Google tool', then a checklist for the tools."*
 
-## The 45 effects
+## The 48 effects
 
 | # | Type this | What happens |
 |---|---|---|
-| 1 | `orbit` | Big portrait cards circle your head on a tilted dotted ring |
+| 1 | `orbit` | Portrait cards ride a wide tilted dotted ring round your head, turning with it and passing behind and in front of you |
 | 2 | `headlines` | Glass headline cards fly in from every side behind you |
 | 3 | `zoom` | Camera brackets, REC and a timecode while the shot steps in on your face |
 | 4 | `glasstype` | Huge clear glass letters with a moving sheen, one word behind you, one in front |
@@ -97,6 +97,9 @@ You can stack effects in one go: *"Add orbit for the first 2 seconds, glass type
 | 43 | `headline` | A search types itself, then the answer lands as a big headline |
 | 44 | `versus` | Two cards face off; the loser drops and the winner glows |
 | 45 | `follow` | A profile card's button flips from Send to Sent |
+| 46 | `blinds` | **Background:** frosted glass slats swing shut behind you, a light sheen runs across, then they swing open |
+| 47 | `marquee` | **Text behind you:** rows of huge words slide across behind you in opposite directions, solid and outline rows |
+| 48 | `divider` | **Split screen:** a glowing glass bar draws down the middle, you slide into one half and a picture with a headline fills the other |
 
 **3 caption styles** (keywords only, each on its own glass plate):
 
@@ -106,7 +109,11 @@ You can stack effects in one go: *"Add orbit for the first 2 seconds, glass type
 | `caption duo` | A small lead line over one big keyword |
 | `caption script` | A handwritten script lead over a bold keyword |
 
-Effects that sit **behind you** (orbit, glasstype, headlines, couchwall, vertigo, papercut, greenscreen, framebreak) work best on a **green-screen** video: Claude keys it for you. On a normal video they still play, but your own background hides the part behind you.
+Effects that sit **behind you** (orbit, glasstype, headlines, couchwall, vertigo, papercut, greenscreen, framebreak, blinds, marquee) need you cut out from your background. Two ways:
+- **Green-screen video:** Claude keys it for you.
+- **Normal video + your own cut-out:** give Claude a transparent `.webm` cut-out of the same clip (any background-removal tool that exports video with alpha). Your real room stays as the background and the effects slot in between the room and you. That's how the previews above were made.
+
+On a normal video without a cut-out they still play, but your own background hides the part behind you.
 
 **Tips**
 - Vertical phone videos with you in frame work best.

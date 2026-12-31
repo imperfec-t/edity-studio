@@ -47,7 +47,13 @@ def main():
     # speaker video: a transparent cut-out (.webm with alpha) lets effects sit behind the speaker;
     # "greenscreen": true keys a green-screen recording into one; a normal video still works (effects go on top)
     video = src(plan["video"])
-    if plan.get("greenscreen"):
+    room = ""
+    if plan.get("cutout"):
+        # a normal video plus your own cut-out of it (.webm with alpha): the real room plays behind the effects, you stay in front
+        subj = A / "subject.webm"; shutil.copyfile(src(plan["cutout"]), subj)
+        shutil.copyfile(video, A / ("room" + video.suffix.lower()))
+        room = f'<video id="room" src="assets/room{video.suffix.lower()}" data-start="0" data-media-start="0" data-duration="@T@" data-track-index="2" muted playsinline></video>'
+    elif plan.get("greenscreen"):
         subj = A / "subject.webm"
         if not subj.is_file():
             print("keying the green screen (takes a few minutes, done once)")
@@ -92,7 +98,7 @@ def main():
 <div id="root" data-composition-id="edity" data-start="0" data-duration="{T}" data-width="1080" data-height="1920">
 <div id="stage"><div class="stagebg"></div></div>
 <div id="iris"><div id="cam">
-  <div id="bg"><div class="halo"></div></div>
+  <div id="bg">{room.replace("@T@", str(T)) if room else '<div class="halo"></div>'}</div>
   <div id="behind"></div>
   <div id="subjclip"><div id="subjw"><video id="subj" src="assets/{subj.name}" data-start="0" data-media-start="0" data-duration="{T}" data-track-index="1" muted playsinline></video></div></div>
   <div id="front"></div>
@@ -103,7 +109,7 @@ def main():
 </div>
 <script>window.MEDIA={json.dumps(pics)}; window.FACE={json.dumps(plan.get("face", {}))};</script>
 <script>{js}
-background({T});
+{'' if room else f'background({T});'}
 {chr(10).join(calls)}
 tl.set({{}}, {{}}, {T});
 window.__timelines = window.__timelines || {{}}; window.__timelines["edity"] = tl;</script></body></html>'''

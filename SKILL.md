@@ -1,9 +1,9 @@
 ---
 name: edity
-description: Add any of 45 frosted-glass video effects or 3 caption styles to a vertical talking-head video (orbit, glass type, headline wall, phone mockup, cover story, checklist, destroy, search, prompt, terminal, steps, versus, stamp, comment box and more). Effects can sit behind the speaker on green-screen videos. Use when the user types /edity, names one of the effects, or asks to add an effect, caption or motion graphic to a reel. By Edity Studio.
+description: Add any of 48 frosted-glass video effects or 3 caption styles to a vertical talking-head video (orbit, glass type, headline wall, phone mockup, cover story, checklist, destroy, search, prompt, terminal, steps, versus, stamp, comment box and more). Effects can sit behind the speaker on green-screen videos. Use when the user types /edity, names one of the effects, or asks to add an effect, caption or motion graphic to a reel. By Edity Studio.
 ---
 
-# Edity Studio Free: 45 frosted-glass video effects
+# Edity Studio Free: 48 frosted-glass video effects
 
 Required Notice: Copyright (c) 2027 Edity Studio. PolyForm Noncommercial 1.0.0, free for personal use only.
 
@@ -17,7 +17,7 @@ The user is usually not technical. Keep replies short and friendly, do the work 
 
 ## 2. Get the video and the effect
 - **Video:** the user drags the file into the chat or gives a path. A vertical 9:16 video works best.
-- **Green screen?** Look at one frame (`ffmpeg -ss 2 -i <video> -frames:v 1 frame.png`, then view it). If the background is green, set `"greenscreen": true` so effects can sit behind the speaker.
+- **Green screen?** Look at one frame (`ffmpeg -ss 2 -i <video> -frames:v 1 frame.png`, then view it). If the background is green, set `"greenscreen": true` so effects can sit behind the speaker. If the user also has a transparent `.webm` cut-out of a normal video, set `"cutout": "<cut-out.webm>"` instead: the original video becomes the room behind the effects and the cut-out stays in front.
 - **Effect:** from `/edity <name>` or from what they describe. Match their words to the table in `README.md`. Unsure? Show them the list.
 
 ## 3. Find the timing and the face
@@ -37,7 +37,7 @@ Save `<video-name>_edity.json` next to their video:
   "labels": false,
   "layouts": [[6.0, 10.0, "LOW"]],
   "effects": [
-    {"fx": "orbit", "t": 0.1, "d": 1.6, "opts": {"cy": 620}},
+    {"fx": "orbit", "t": 0.1, "d": 1.6, "opts": {}},
     {"fx": "stamp", "t": 10.2, "d": 1.3, "opts": {"word": "FREE", "at": 10.3, "y": 1240}}
   ],
   "sounds": [[10.3, "impact-medium-soft", 0.3]]
@@ -45,7 +45,7 @@ Save `<video-name>_edity.json` next to their video:
 ```
 
 - `t` is the effect's start time and `d` its length, in seconds. `at`-style options are the moments words are spoken.
-- **Options for every effect:** copy them from `examples/demo-1-editorial-effects.json` (effects 1–27) and `examples/demo-2-ui-effects-and-captions.json` (28–45 and captions), then change the words and times. `examples/plan.example.json` is a 15-second starter.
+- **Options for every effect:** copy them from `examples/demo-1-editorial-effects.json` (effects 1–27) and `examples/demo-2-ui-effects-and-captions.json` (28–45 and captions) and `examples/demo-3-background-text-split.json` (46 blinds, 47 marquee, 48 divider), then change the words and times. `examples/plan.example.json` is a 15-second starter.
 - `layouts`: for UI panels at the top of the frame (search, prompt, terminal, steps, allow, files, pile, versus, follow), add `[start, end, "LOW"]` over the same time so the speaker moves into a card at the bottom. `"HIGH"` moves them to the top, for bottom panels such as `commenttype` and `commentend`, which already do this themselves.
 - `pictures`: the user's screenshots, used by orbit, couchwall, files, prints, polaroid, folder, envelope, factory, tiles and clapper.
 - `sounds`: one soft sound per visible action, volume 0.2–0.35, names from the `sounds/` folder (without `.wav`). Add no music unless asked.

@@ -1,6 +1,6 @@
 ---
 name: edity
-description: Add any of 48 frosted-glass video effects or 3 caption styles to a vertical talking-head video (orbit, glass type, headline wall, phone mockup, cover story, checklist, destroy, search, prompt, terminal, steps, versus, stamp, comment box and more). Effects can sit behind the speaker on green-screen videos. Use when the user types /edity, names one of the effects, or asks to add an effect, caption or motion graphic to a reel. By Edity Studio.
+description: Add any of 48 frosted-glass video effects or 3 caption styles to a vertical talking-head video (orbit, glass type, headline wall, phone mockup, cover story, checklist, destroy, search, prompt, terminal, steps, versus, stamp, comment box and more). Includes background (blinds), text-behind (marquee) and split-screen (divider) effects. Effects can sit behind the speaker on green-screen videos or with a cut-out. Use when the user types /edity, names one of the effects, or asks to add an effect, caption or motion graphic to a reel. By Edity Studio.
 ---
 
 # Edity Studio Free: 48 frosted-glass video effects
@@ -47,7 +47,8 @@ Save `<video-name>_edity.json` next to their video:
 - `t` is the effect's start time and `d` its length, in seconds. `at`-style options are the moments words are spoken.
 - **Options for every effect:** copy them from `examples/demo-1-editorial-effects.json` (effects 1–27) and `examples/demo-2-ui-effects-and-captions.json` (28–45 and captions) and `examples/demo-3-background-text-split.json` (46 blinds, 47 marquee, 48 divider), then change the words and times. `examples/plan.example.json` is a 15-second starter.
 - `layouts`: for UI panels at the top of the frame (search, prompt, terminal, steps, allow, files, pile, versus, follow), add `[start, end, "LOW"]` over the same time so the speaker moves into a card at the bottom. `"HIGH"` moves them to the top, for bottom panels such as `commenttype` and `commentend`, which already do this themselves.
-- `pictures`: the user's screenshots, used by orbit, couchwall, files, prints, polaroid, folder, envelope, factory, tiles and clapper.
+- New effects: `blinds` and `marquee` sit behind the speaker, so they need `greenscreen` or `cutout`. On a light room give `marquee` `"ink": "dark"`. `divider` moves the speaker into one half by itself (no layout needed); `"side": "right"` puts the speaker on the right. `orbit` uses 12 cards by default (`"n"` 3–14).
+- `pictures`: the user's screenshots, used by orbit, divider, couchwall, files, prints, polaroid, folder, envelope, factory, tiles and clapper.
 - `sounds`: one soft sound per visible action, volume 0.2–0.35, names from the `sounds/` folder (without `.wav`). Add no music unless asked.
 
 **Taste rules**

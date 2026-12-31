@@ -9,6 +9,14 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 ![Effects 1 to 27](assets/preview-1.jpg)
 ![Effects 28 to 48 and the 3 caption styles](assets/preview-2.jpg)
 
+## What you need
+
+- **Claude Code** (the desktop app or the terminal).
+- **ffmpeg**, **Python 3.9+** and **Node.js 18+**. You don't have to install them yourself: the first time you use `/edity`, Claude checks for them and installs whatever is missing.
+- A vertical (9:16) video of you talking. A green-screen video, or a normal video plus a cut-out of it, lets effects sit behind you.
+
+No accounts, no API keys, nothing to pay for.
+
 ## Install (one line)
 
 Open the Terminal app (or the terminal inside Claude Code) and paste:
@@ -19,7 +27,10 @@ git clone https://github.com/imperfec-t/edity-studio ~/.claude/skills/edity
 
 On Windows (PowerShell), use `$HOME\.claude\skills\edity` instead of `~/.claude/skills/edity`.
 
-Then restart Claude Code. That's it.
+Then restart Claude Code. That's it. Type `/edity` in a new chat to check it's there.
+
+**Update later:** `git -C ~/.claude/skills/edity pull`
+**Remove:** delete the `~/.claude/skills/edity` folder.
 
 > Not sure how? Open Claude Code and paste: **"Install the skill from github.com/imperfec-t/edity-studio into ~/.claude/skills/edity"**. Claude will do it for you.
 
@@ -39,6 +50,15 @@ Then restart Claude Code. That's it.
 The first time, Claude checks that it has `ffmpeg`, Python and Node.js, and installs whatever is missing.
 
 Claude checks a few frames first, fixes anything that covers your face, then renders your reel next to your original. Your voice stays as it was, with soft sound effects added under it.
+
+More examples, including the background, text-behind and split-screen effects:
+
+```
+/edity blinds behind me for the first 3 seconds
+/edity marquee with "create edit post repeat" behind me
+/edity divider showing my screenshot when I say "the result"
+/edity countup to 4 when I say "four free tools"
+```
 
 You can stack effects in one go: *"Add orbit for the first 2 seconds, glass type on 'Google tool', then a checklist for the tools."*
 
@@ -114,6 +134,25 @@ On a normal video without a cut-out they still play, but your own background hid
 - Say the timing in plain words ("when I say 'free'"). Claude finds the exact second.
 - Want your own pictures in `orbit`, `couchwall`, `files` or `prints`? Give Claude a folder of screenshots.
 - Use real numbers for `countup`, `bignumber` and `chart`.
+
+## Use it without Claude (optional)
+
+Everything runs from one script, so you can also make a reel by hand:
+
+1. Copy `examples/plan.example.json` next to your video and set `video`, the `face` position (in pixels on a 1080×1920 frame) and the effect times.
+2. Check a few frames (fast, no video): `python scripts/build.py my_plan.json --out my-reel --stills 2.5,7`
+3. Render: `python scripts/build.py my_plan.json --out my-reel --render`. Your reel is `my-reel/reel.mp4`.
+
+The settings for every effect are in the example plans:
+
+| File | What's in it |
+|---|---|
+| `examples/plan.example.json` | A 15-second starter with a few effects |
+| `examples/demo-1-editorial-effects.json` | Effects 1–27 with all their settings |
+| `examples/demo-2-ui-effects-and-captions.json` | Effects 28–45 and the 3 caption styles |
+| `examples/demo-3-background-text-split.json` | Effects 46–48: blinds, marquee, divider |
+
+Plan keys: `video` (your clip), `greenscreen` (true for a green-screen clip) or `cutout` (a transparent .webm of your clip), `face`, `pictures` (your screenshots), `layouts` (`[start, end, "LOW"]` moves you into a card while a panel shows), `effects` (`fx`, start `t`, length `d`, `opts`) and `sounds` (`[time, name, volume]`, names from the `sounds/` folder).
 
 ## Honest notes
 - These are **free versions**. Edity Studio's full editor also plans the whole reel, picks effects for each line and tunes the sound.

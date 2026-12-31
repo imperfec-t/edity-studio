@@ -9,12 +9,6 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 ![Effects 1 to 27](assets/preview-1.jpg)
 ![Effects 28 to 48 and the 3 caption styles](assets/preview-2.jpg)
 
-### Orbit on two different videos
-
-Portrait cards ride a wide, tilted dotted ring round the head. Each card turns along the ring and leans back with it; the rear cards pass behind the speaker and dim, the front ones swing past in front, never over the eyes.
-
-![Orbit on two different videos](assets/orbit-on-a-real-reel.jpg)
-
 ## Install (one line)
 
 Open the Terminal app (or the terminal inside Claude Code) and paste:
@@ -111,7 +105,7 @@ You can stack effects in one go: *"Add orbit for the first 2 seconds, glass type
 
 Effects that sit **behind you** (orbit, glasstype, headlines, couchwall, vertigo, papercut, greenscreen, framebreak, blinds, marquee) need you cut out from your background. Two ways:
 - **Green-screen video:** Claude keys it for you.
-- **Normal video + your own cut-out:** give Claude a transparent `.webm` cut-out of the same clip (any background-removal tool that exports video with alpha). Your real room stays as the background and the effects slot in between the room and you. That's how the previews above were made.
+- **Normal video + your own cut-out:** give Claude a transparent `.webm` cut-out of the same clip (any background-removal tool that exports video with alpha). Your real room stays as the background and the effects slot in between the room and you. That's how many of the previews above were made.
 
 On a normal video without a cut-out they still play, but your own background hides the part behind you.
 

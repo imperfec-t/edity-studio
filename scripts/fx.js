@@ -106,10 +106,10 @@ const FX = {};
 // the rear ones pass behind you and dim, the front ones swing past in front (same motion as the full studio's orbit)
 FX.orbit = (t, d, o = {}) => {
   const gb = el("#behind", "fx"), gf = el("#front", "fx"); win(gb, t, d, .01, .28); win(gf, t, d, .01, .28);
-  const n = Math.max(3, Math.min(12, o.n || 8)), P = .115, TILT = -5 * Math.PI / 180;
+  const n = Math.max(3, Math.min(14, o.n || 12)), P = .115, TILT = -5 * Math.PI / 180;
   const cw = Math.min(204, 215 - 3 * (n - 3)) + 6, ch = Math.round((cw - 6) * 1.32);
   // card size follows the head size; the ring sits so the front cards only cross the hair, never the eyes (front edge at the hairline)
-  const face = FACE.chin - FACE.top, size = Math.min(.85, Math.max(.6, face / 480)), brow = FACE.top + face * .12;
+  const face = FACE.chin - FACE.top, size = Math.min(.9, Math.max(.78, face / 480)), brow = FACE.top + face * .12;
   const RY = 149 * size, floor = o.cy || Math.round(Math.max((149 + 20 + .72 * ch) * size, brow - RY / (1 - P) - 28 * size));
   const cx = Math.round(Math.min(570, Math.max(510, FACE.x))), RX = Math.min(cx, 1080 - cx) - Math.round(22 + cw * size * .18);
   const pitch = -Math.asin(Math.min(.65, Math.max(0, RY / RX))), st = {ph: 0, open: 0};

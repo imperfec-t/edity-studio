@@ -6,8 +6,8 @@ Every effect uses one premium look: dark smoked glass, white-to-grey glowing typ
 
 > **Want the full studio?** These are the free versions from **Edity Studio**, the AI video editor that plans and edits the whole reel for you, with more looks, effects and sound design. Coming soon.
 
-![Effects 1 to 27](assets/preview-1.jpg)
-![Effects 28 to 48 and the 3 caption styles](assets/preview-2.jpg)
+![Effects 1 to 27](assets/effects-1-27.jpg)
+![Effects 28 to 48 and the 3 caption styles](assets/effects-28-48-captions.jpg)
 
 ## What you need
 

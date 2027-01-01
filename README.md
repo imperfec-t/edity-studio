@@ -4,9 +4,9 @@ Free motion effects and caption styles for Instagram Reels, TikTok and YouTube S
 
 Every effect uses one premium look: dark smoked glass, white-to-grey glowing type, soft camera moves and calm sounds.
 
-Made by [@touquir.builds](https://www.instagram.com/touquir.builds/) 🤍
+Made by [@touquir.ai](https://www.instagram.com/touquir.ai/) 🤍
 
-> **Want the full studio?** These are the free versions from **Edity Studio**, my full AI video editor that plans and edits the whole reel for you: many more looks, effects, caption styles and sound design, with every element editable. **Coming soon.** Follow [@touquir.builds](https://www.instagram.com/touquir.builds/) to get it first.
+> **Want the full studio?** These are the free versions from **Edity Studio**, my full AI video editor that plans and edits the whole reel for you: many more looks, effects, caption styles and sound design, with every element editable. **Coming soon.** Follow [@touquir.ai](https://www.instagram.com/touquir.ai/) to get it first.
 
 ![Effects 1 to 27](assets/effects-1-27.jpg)
 ![Effects 28 to 48 and the 3 caption styles](assets/effects-28-48-captions.jpg)
@@ -171,7 +171,7 @@ Just tell Claude what you see ("the word covers my face", "it's too fast"). It f
 
 **Edity Studio** is the full AI video editor behind these free effects. Give it your raw video and it plans the edit line by line, picks the effects, places the text around you and adds the sound, in many premium looks. It's launching soon.
 
-New free effects, behind-the-scenes and the launch news on Instagram: [@touquir.builds](https://www.instagram.com/touquir.builds/)
+New free effects, behind-the-scenes and the launch news on Instagram: [@touquir.ai](https://www.instagram.com/touquir.ai/)
 
 ## Credits
 Fonts: Creato Display and Pinyon Script (SIL Open Font License). Sounds: 37 effects from [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (CC0). Animation: [GSAP](https://gsap.com), downloaded on first use. Rendering: [HyperFrames](https://www.npmjs.com/package/hyperframes), run through `npx`. Details: [THIRD_PARTY.md](THIRD_PARTY.md).
